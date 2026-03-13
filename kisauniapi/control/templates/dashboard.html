@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <!-- Top Navbar -->
+    <header class="bg-blue-700 text-white px-6 py-4 flex justify-between items-center shadow">
+      <h1 class="text-xl font-bold">Admin Dashboard</h1>
+      <a href="{% url 'admin_logout' %}" 
+         class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg transition duration-200">
+         Logout
+      </a>
+    </header>
+
+    <div class="flex">
+      <!-- Sidebar -->
+      <aside class="w-64 bg-white shadow-lg h-screen p-6">
+        <nav class="space-y-4">
+          <a href="{% url 'member_list' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">👥 Manage Members</a>
+          <a href="{% url 'dependent_list' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">👨‍👩‍👧 Dependents</a>
+          <a href="{% url 'document_list' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">📄 Documents</a>
+          <a href="{% url 'leader_list' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">🏆 Governance Leaders</a>
+          <a href="{% url 'constitution_list' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">📜 Constitution</a>
+          <a href="{% url 'welfare_distribution' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">🤝 Welfare Distribution</a>
+          <a href="{% url 'event_list' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">🎉 Events</a>
+          <a href="{% url 'news_list' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">📰 News</a>
+          <a href="{% url 'slider_list' %}" class="block px-4 py-2 rounded-lg hover:bg-blue-100">🖼️ Slider Images</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-8">
+        <h2 class="text-2xl font-bold mb-6">Overview</h2>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Members -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">Total Members</h3>
+            <p class="text-3xl font-bold text-blue-600 mt-2">{{ total_members }}</p>
+          </div>
+
+          <!-- Dependents -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">Total Dependents</h3>
+            <p class="text-3xl font-bold text-green-600 mt-2">{{ total_dependents }}</p>
+          </div>
+
+          <!-- Documents -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">Total Documents</h3>
+            <p class="text-3xl font-bold text-yellow-600 mt-2">{{ total_documents }}</p>
+          </div>
+
+          <!-- Leaders -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">Governance Leaders</h3>
+            <p class="text-3xl font-bold text-purple-600 mt-2">{{ total_leaders }}</p>
+          </div>
+
+          <!-- Constitution -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">Constitution</h3>
+            <p class="text-3xl font-bold text-indigo-600 mt-2">{{ total_constitution }}</p>
+          </div>
+
+          <!-- Welfare -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">Welfare Distribution</h3>
+            <p class="text-3xl font-bold text-pink-600 mt-2">{{ total_welfare }}</p>
+          </div>
+
+          <!-- Events -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">Events</h3>
+            <p class="text-3xl font-bold text-red-600 mt-2">{{ total_events }}</p>
+          </div>
+
+          <!-- News -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">News</h3>
+            <p class="text-3xl font-bold text-teal-600 mt-2">{{ total_news }}</p>
+          </div>
+
+          <!-- Slider Images -->
+          <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-lg font-semibold text-gray-800">Slider Images</h3>
+            <p class="text-3xl font-bold text-orange-600 mt-2">{{ total_sliders }}</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

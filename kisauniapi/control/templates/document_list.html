@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-6">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">📄 Documents</h2>
+        <div class="space-x-3">
+          <a href="{% url 'document_create' %}" 
+             class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+             + Upload Document
+          </a>
+          <a href="{% url 'dashboard' %}" 
+             class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+             ⬅ Back to Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto bg-white shadow rounded-xl">
+        <table class="min-w-full table-auto">
+          <thead class="bg-gray-200 text-gray-700">
+            <tr>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Member</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">File</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Uploaded</th>
+              <th class="px-6 py-3 text-center text-sm font-semibold">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            {% for doc in documents %}
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 text-gray-800">{{ doc.member.full_name }}</td>
+              <td class="px-6 py-4 text-blue-600">
+                <a href="{{ doc.file.url }}" class="hover:underline">
+                  {{ doc.file.name }}
+                </a>
+              </td>
+              <td class="px-6 py-4 text-gray-600">{{ doc.uploaded_at }}</td>
+              <td class="px-6 py-4 text-center">
+                <a href="{% url 'document_delete' doc.pk %}" 
+                   class="text-red-600 hover:underline">Delete</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4" class="px-6 py-4 text-center text-gray-500">
+                No documents uploaded.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

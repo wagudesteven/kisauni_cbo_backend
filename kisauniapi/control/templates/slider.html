@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Slider</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">🖼️ Image Slider</h2>
+        <div class="space-x-3">
+          <a href="{% url 'slider_create' %}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">+ Add Image</a>
+          <a href="{% url 'dashboard' %}" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">⬅ Back to Dashboard</a>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto bg-white shadow rounded-xl">
+        <table class="min-w-full table-auto">
+          <thead class="bg-gray-200 text-gray-700">
+            <tr>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Preview</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Caption</th>
+              <th class="px-6 py-3 text-center text-sm font-semibold">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            {% for s in slider %}
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4"><img src="{{ s.image.url }}" alt="Slider Image" class="h-16 rounded-lg"></td>
+              <td class="px-6 py-4 text-gray-600">{{ s.caption }}</td>
+              <td class="px-6 py-4 text-center">
+                <a href="{% url 'slider_update' s.pk %}" class="text-blue-600 hover:underline mr-3">Edit</a>
+                <a href="{% url 'slider_delete' s.pk %}" class="text-red-600 hover:underline">Delete</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="px-6 py-4 text-center text-gray-500">No images in slider.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

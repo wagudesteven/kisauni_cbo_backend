@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dependents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-6">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">👨‍👩‍👧 Dependents</h2>
+        <div class="space-x-3">
+          <a href="{% url 'dependent_create' %}" 
+             class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+             + Add Dependent
+          </a>
+          <a href="{% url 'dashboard' %}" 
+             class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+             ⬅ Back to Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto bg-white shadow rounded-xl">
+        <table class="min-w-full table-auto">
+          <thead class="bg-gray-200 text-gray-700">
+            <tr>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Name</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Type</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold">Member</th>
+              <th class="px-6 py-3 text-center text-sm font-semibold">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            {% for d in dependents %}
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 text-gray-800">{{ d.full_name }}</td>
+              <td class="px-6 py-4 text-gray-600">{{ d.dependent_type }}</td>
+              <td class="px-6 py-4 text-gray-600">{{ d.member.full_name }}</td>
+              <td class="px-6 py-4 text-center">
+                <a href="{% url 'dependent_update' d.pk %}" 
+                   class="text-blue-600 hover:underline mr-3">Edit</a>
+                <a href="{% url 'dependent_delete' d.pk %}" 
+                   class="text-red-600 hover:underline">Delete</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4" class="px-6 py-4 text-center text-gray-500">
+                No dependents yet.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
+
